@@ -15,7 +15,10 @@ class Bishop extends Piece {
      * @return true si le mouvement est valide, sinon false
      */
     boolean isValidMove(Position newPosition) {
-
+        //vérification que le déplacement ne dépace pas les limites de l'échiquier
+        if(!super.isValidMove(newPosition)) {
+            return false;
+        }
         // Vérifie si le déplacement est diagonal
         if (Math.abs(newPosition.column - this.position.column) ==
                 Math.abs(newPosition.row - this.position.row)) {

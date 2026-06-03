@@ -27,7 +27,10 @@ public class Queen extends Piece {
      *         false sinon
      */
     boolean isValidMove(Position newPosition) {
-
+        //vérification que le déplacement ne dépace pas les limites de l'échiquier
+        if(!super.isValidMove(newPosition)) {
+            return false;
+        }
         // Déplacement horizontal ou vertical
         // (même ligne ou même colonne)
         if (newPosition.column == this.position.column ||
