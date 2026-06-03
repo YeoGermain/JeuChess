@@ -14,8 +14,13 @@ public class Queen extends Piece {
      *
      * @param position position de départ
      */
-    public Queen(Position position) {
-        this.position = position;
+    public Queen(Position position) throws Exception {
+        // Vérifie que la position initiale est valide
+        if (super.isValidMove(position)) {
+            this.position = position;
+        } else {
+            throw new Exception("La position n'est pas sur l'échiquier");
+        }
     }
 
     /**
